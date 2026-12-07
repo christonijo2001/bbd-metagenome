@@ -22,42 +22,62 @@ Explain what this step does and why, and copy each command you ran into a
 bash chunk. R chunks run from the top of the repository.
 -->
 
-Completeness and contamination of each bin, estimated with CheckM, and selection of the most complete bins for further analysis. Commands for this step were run in `checkm/`.
-
+Completeness and contamination of each bin, estimated with CheckM,
+and selection of the most complete bins for further analysis.
+Commands for this step were run in `checkm/`.
 
 ## Bin Quality Assessment
 
-CheckM was used to estimate the completeness and contamination of the metagenomic bins. Completeness indicates how much of the expected genome has been recovered, while contamination indicates the presence of additional genetic material that may belong to other organisms.
+Following metagenomic binning, the quality of the recovered
+genome bins needs to be assessed before further analysis.
 
-The pre-computed CheckM results provided for the workshop were used for this assessment.
+CheckM estimates genome completeness and contamination using
+marker genes. Completeness provides an estimate of how much
+of the expected genome has been recovered, while contamination
+indicates the possible presence of sequences from other organisms.
+
+For this workshop, the precomputed CheckM results supplied
+with the teaching dataset were used.
+
+The first few results were examined using the following command.
 
 ```{bash}
 head checkm_results_bbd.txt
 ```
 
-## Selection of Bins
+## Selection of Genome Bins
 
-Bins with estimated completeness greater than 15% were selected for further taxonomic and functional analysis.
+Genome bins with estimated completeness greater than 15%
+were selected for further taxonomic and functional analysis,
+following the workshop's selection threshold.
 
 ```{bash}
 cat checkm_results_bbd.txt | awk '$13>15{print $1}' > bbd_topbins.txt
 ```
 
-The selected bins were inspected using:
+The awk command filters the results using the completeness
+values in column 13 and saves the corresponding bin identifiers
+to a text file named `bbd_topbins.txt`.
+
+The selected genome bins were examined using:
 
 ```{bash}
 cat bbd_topbins.txt
 ```
 
-The total number of selected bins was determined using:
+The number of selected bins was determined using:
 
 ```{bash}
 wc -l bbd_topbins.txt
 ```
 
-## Results and Interpretation
+## Results
 
-A total of 14 bins with estimated completeness greater than 15% were selected for further analysis.
+A total of 14 genome bins with estimated completeness greater
+than 15% were selected for further analysis.
+
+The quality estimates for seven of the selected bins are
+presented below.
 
 | Bin ID | Completeness (%) | Contamination (%) |
 |---|---:|---:|
@@ -69,7 +89,32 @@ A total of 14 bins with estimated completeness greater than 15% were selected fo
 | metabat.47 | 28.95 | 1.75 |
 | metabat.29 | 28.82 | 0.00 |
 
-The two most complete bins were contig_328 and metabat.26. Both showed completeness above 97% and relatively low contamination.
+The two most complete bins were `contig_328` and `metabat.26`,
+both with estimated completeness above 97% and relatively
+low contamination.
 
-The remaining bins showed lower completeness, which may limit their usefulness for detailed functional analysis. However, they were retained according to the workshop's selection threshold for further investigation of the microbial community associated with black band disease.
+In comparison, the other bins presented in the table had
+considerably lower completeness.
 
+## Scientific Interpretation
+
+The high completeness and low contamination estimates of
+contig_328 and metabat.26 make them particularly useful for
+investigating the genetic and metabolic characteristics of
+the Black Band Disease microbial community.
+
+Although several other bins were less complete, they may
+still contain useful information about the microorganisms
+present within the community.
+
+However, incomplete genome recovery can affect the results
+of functional analysis. For example, the absence of a gene
+from an incomplete genome bin does not necessarily mean
+that the organism lacks that gene.
+
+This limitation is important when interpreting metabolic
+pathways associated with photosynthesis and sulfur metabolism.
+
+The 14 selected genome bins were retained for subsequent
+taxonomic classification using GTDB-Tk and gene annotation
+using Prokka.

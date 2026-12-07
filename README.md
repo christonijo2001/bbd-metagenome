@@ -1,19 +1,45 @@
 # The Metagenome of Black Band Disease
 
-<!--
-This README is the front page of your repository on GitHub. Replace this
-template text with your own introduction. A few sentences is enough: what
-the data are, what you did with them and what you found.
--->
+**Author:** Christo Potteparambil Nijo  
+**Subject:** MB5370 – Techniques in Marine Science 1  
+**Module:** Marine Genomics – Workshop 4  
+**Institution:** James Cook University
 
-Assembly, binning and functional analysis of a nanopore metagenome from black band disease (BBD) on the coral *Acropora hyacinthus*, done for [Workshop 4](https://mb5370.bioinformatics.guide/workshop4.html) of the MB5370 Marine Genomics module.
+## Project Overview
+
+This project explores the microbial community associated with
+Black Band Disease (BBD) in the coral *Acropora hyacinthus*
+using nanopore metagenomic sequencing data.
+
+The analysis was completed as part of
+[Workshop 4](https://mb5370.bioinformatics.guide/workshop4.html)
+of the MB5370 Marine Genomics module.
+
+Precomputed assembly, binning and CheckM results supplied
+with the workshop were used to continue the analysis.
+A total of 14 genome bins were selected for taxonomic
+classification using GTDB-Tk, gene annotation using Prokka
+and metabolic pathway reconstruction using MinPath.
+
+## Key Findings
+
+- A total of 14 genome bins with estimated completeness
+  greater than 15% were selected for further analysis.
+- Two bins, `contig_328` and `metabat.26`, showed estimated
+  completeness above 97% and low contamination.
+- The bin `metabat.26` was classified as
+  *Roseofilum reptotaenium_A* and contained all four gene
+  families associated with photosynthesis light reactions.
+- Two bins contained gene families associated with
+  tetrathionate reduction, although the evidence for
+  a complete pathway was weak.
+
+These findings helped me understand how metagenomic
+analysis can be used to investigate microbial diversity
+and potential metabolic functions associated with coral
+disease.
 
 ## Analysis
-
-<!--
-Each link opens the knitted version of one RMarkdown file. Knit each .Rmd,
-then add both the .md file and its _files folder (if there is one) to git.
--->
 
 1. [Assembly](01_assembly.md)
 2. [Binning](02_binning.md)
@@ -24,7 +50,8 @@ then add both the .md file and its _files folder (if there is one) to git.
 
 ## Repository layout
 
-Each step has a numbered RMarkdown file at the top of the repository and a folder where its commands are run.
+Each step has a numbered R Markdown file at the top of
+the repository and a folder where its commands are run.
 
 | Step | Notes | Folder | Tool |
 | --- | --- | --- | --- |
@@ -35,21 +62,17 @@ Each step has a numbered RMarkdown file at the top of the repository and a folde
 | Gene annotation | `05_gene_annotation.Rmd` | `prokka/` | Prokka |
 | Metabolic pathways | `06_metabolic_pathways.Rmd` | `minpath/` | MinPath |
 
-`index.Rmd` joins all six steps into one web page. Knit it to make `index.html`.
+## Combined Report
 
-<!--
-Notes on working in this repository (you can delete this once you've read it):
+`index.Rmd` joins all six steps into one web page.
+Knitting this file generates `index.html`, which contains
+the complete analysis and scientific interpretation.
 
-- Every folder the analysis needs is already here, so you won't need mkdir.
-  If a command complains that a folder doesn't exist, run pwd to check where
-  you are.
-- Run commands in the Terminal, then copy them into a bash chunk in the
-  matching .Rmd. Knitting shows bash chunks but doesn't run them again, so
-  long jobs and sbatch submissions won't be repeated.
-- R chunks run from the top of the repository, so give paths like
-  checkm/checkm_results_bbd.txt.
-- Git ignores everything inside the analysis folders except shell scripts
-  and small summary tables (.txt and .tsv files) saved directly in the
-  folder. Reads, assemblies and bins are far too big for git. Never use
-  git add -f to get around this.
--->
+## Data and Reproducibility
+
+The sequencing data and precomputed results were supplied
+through the Marine Genomics teaching environment.
+
+The R Markdown files document the commands used throughout
+the workshop. Large sequencing files, assemblies and genome
+bins are excluded from this repository using `.gitignore`.
