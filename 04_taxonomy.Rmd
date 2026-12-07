@@ -1,6 +1,6 @@
 ---
 title: "BBD Metagenome: Taxonomy"
-author: "Your Name"
+author: "Christo Potteparambil Nijo"
 date: "`r Sys.Date()`"
 output:
   github_document:
@@ -23,3 +23,46 @@ bash chunk. R chunks run from the top of the repository.
 -->
 
 Taxonomic classification of the most complete bins with GTDB-Tk. Commands for this step were run in `gtdbtk/`.
+
+## Preparing the Selected Genomes
+
+The 14 bins selected using the CheckM completeness threshold were prepared for taxonomic classification using GTDB-Tk.
+
+```{bash}
+cd ~/bbd-metagenome/gtdbtk
+
+while read bin;do echo $bin;done < ../checkm/bbd_topbins.txt
+
+while read bin;do echo "../metabat/bins_bbd/${bin}.fa";done < ../checkm/bbd_topbins.txt
+
+while read bin;do cp "../metabat/bins_bbd/${bin}.fa" genomes;done < ../checkm/bbd_topbins.txt
+```
+
+## GTDB-Tk Classification
+
+GTDB-Tk was used to initiate taxonomic classification of the selected genome bins against a reference genome database.
+
+The following shell script was saved as `run_gtdbtk.sh`.
+
+```{bash}
+#!/bin/bash
+#SBATCH --time=120
+#SBATCH --cpus-per-task=2 --mem=56gb
+
+echo "Starting gtdbtk in $(pwd) at $(date)"
+
+shopt -s expand_aliases
+alias gtdbtk='apptainer run -B /pvol:/pvol,/pvol/data/mg/gtdbtkdata/release207_v2/:/refdata /pvol/data/sif/gtdbtk.sif'
+
+gtdbtk classify_wf -x fa --cpus 2 --genome_dir genomes --out_dir out --skip_ani_screen
+
+echo "Finished gtdbtk in $(pwd) at $(date)"
+```
+
+## Job Submission
+
+```{bash}
+sbatch run_gtdbtk.sh
+```
+
+The classification job was successfully submitted with job ID 779. A total of 14 genome bins were supplied for taxonomic classification.

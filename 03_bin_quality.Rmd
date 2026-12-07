@@ -1,6 +1,6 @@
 ---
 title: "BBD Metagenome: Bin Quality"
-author: "Your Name"
+author: "Christo Potteparambil Nijo"
 date: "`r Sys.Date()`"
 output:
   github_document:
@@ -23,3 +23,53 @@ bash chunk. R chunks run from the top of the repository.
 -->
 
 Completeness and contamination of each bin, estimated with CheckM, and selection of the most complete bins for further analysis. Commands for this step were run in `checkm/`.
+
+
+## Bin Quality Assessment
+
+CheckM was used to estimate the completeness and contamination of the metagenomic bins. Completeness indicates how much of the expected genome has been recovered, while contamination indicates the presence of additional genetic material that may belong to other organisms.
+
+The pre-computed CheckM results provided for the workshop were used for this assessment.
+
+```{bash}
+head checkm_results_bbd.txt
+```
+
+## Selection of Bins
+
+Bins with estimated completeness greater than 15% were selected for further taxonomic and functional analysis.
+
+```{bash}
+cat checkm_results_bbd.txt | awk '$13>15{print $1}' > bbd_topbins.txt
+```
+
+The selected bins were inspected using:
+
+```{bash}
+cat bbd_topbins.txt
+```
+
+The total number of selected bins was determined using:
+
+```{bash}
+wc -l bbd_topbins.txt
+```
+
+## Results and Interpretation
+
+A total of 14 bins with estimated completeness greater than 15% were selected for further analysis.
+
+| Bin ID | Completeness (%) | Contamination (%) |
+|---|---:|---:|
+| contig_328 | 97.62 | 1.64 |
+| metabat.26 | 97.56 | 0.67 |
+| metabat.5 | 54.72 | 1.60 |
+| metabat.35 | 30.47 | 0.52 |
+| metabat.38 | 29.31 | 0.00 |
+| metabat.47 | 28.95 | 1.75 |
+| metabat.29 | 28.82 | 0.00 |
+
+The two most complete bins were contig_328 and metabat.26. Both showed completeness above 97% and relatively low contamination.
+
+The remaining bins showed lower completeness, which may limit their usefulness for detailed functional analysis. However, they were retained according to the workshop's selection threshold for further investigation of the microbial community associated with black band disease.
+

@@ -1,6 +1,6 @@
 ---
 title: "BBD Metagenome: Gene Annotation"
-author: "Your Name"
+author: "Christo Potteparambil Nijo"
 date: "`r Sys.Date()`"
 output:
   github_document:
@@ -23,3 +23,76 @@ bash chunk. R chunks run from the top of the repository.
 -->
 
 Gene prediction and annotation of the most complete bins with Prokka. Commands for this step were run in `prokka/`.
+
+## Gene Prediction and Annotation
+
+Prokka was used to identify and annotate genes within the selected genome bins. This helps identify potential biological functions of microorganisms associated with black band disease.
+
+## Selected Genome Bins
+
+The 14 genome bins previously selected using the CheckM results were listed.
+
+```{bash}
+cd ~/bbd-metagenome/prokka
+cat ../checkm/bbd_topbins.txt
+```
+
+## Annotation of a Single Bin
+
+The bin metabat.5 was initially selected to test the gene annotation process.
+
+```{bash}
+bin=metabat.5
+prokka --cpus 2 --outdir $bin --prefix $bin ../metabat/bins_bbd/${bin}.fa
+```
+
+The annotation was completed successfully in approximately 3.33 minutes.
+
+## Checking Annotation Outputs
+
+```{bash}
+ls metabat.5
+```
+
+The annotation generated several output files, including FASTA sequences, gene annotations, protein sequences and a tab-separated annotation table.
+
+## Batch Gene Annotation
+
+A shell script named `run_prokka.sh` was created to annotate the 14 selected genome bins.
+
+```{bash}
+#!/bin/bash
+#SBATCH --time=90
+#SBATCH --cpus-per-task=2 --mem=2gb
+
+echo "Starting prokka in $(pwd) at $(date)"
+
+shopt -s expand_aliases
+alias prokka='apptainer run -B /pvol/:/pvol /pvol/data/sif/prokka.sif prokka'
+
+while read bin;do
+   prokka --cpus 2 --outdir $bin --prefix $bin "../metabat/bins_bbd/${bin}.fa";
+done < ../checkm/bbd_topbins.txt
+
+echo "Finished prokka in $(pwd) at $(date)"
+```
+
+## Job Submission
+
+```{bash}
+sbatch run_prokka.sh
+```
+
+The batch job was successfully submitted with job ID 780.
+
+## Monitoring Job Progress
+
+```{bash}
+squeue
+```
+
+The Prokka batch job was running when its status was checked.
+
+## Scientific Relevance
+
+Gene annotation provides information about the potential functions of microbial communities associated with black band disease. The annotation results can be used for further metabolic pathway analysis to investigate the functional characteristics of the microbial community.

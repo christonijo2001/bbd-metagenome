@@ -1,6 +1,6 @@
 ---
 title: "BBD Metagenome: Metabolic Pathways"
-author: "Your Name"
+author: "Christo Potteparambil Nijo"
 date: "`r Sys.Date()`"
 output:
   github_document:

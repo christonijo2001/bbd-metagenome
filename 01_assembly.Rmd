@@ -1,6 +1,6 @@
 ---
 title: "BBD Metagenome: Assembly"
-author: "Your Name"
+author: "Christo Potteparambil Nijo"
 date: "`r Sys.Date()`"
 output:
   github_document:
@@ -23,3 +23,37 @@ bash chunk. R chunks run from the top of the repository.
 -->
 
 Assembly of the BBD nanopore reads with Flye. Commands for this step were run in `flye/`.
+
+## Linking the Sequencing Data
+
+A symbolic link was created to access the original BBD nanopore sequencing reads without duplicating the 2.9 GB dataset.
+
+```{bash}
+ln -s /pvol/data/metagenome_assembly/bbd_0.1.fastq.gz .
+```
+
+## Metagenome Assembly Using Flye
+
+Flye was used to assemble the nanopore sequencing reads into contigs. Metagenome mode was selected because the sequencing data contained genetic material from multiple organisms within the black band disease microbial community.
+
+The following shell script was saved as `run_flye_bbd.sh`.
+
+```{bash}
+#!/bin/bash
+#SBATCH --time=720
+#SBATCH --cpus-per-task=12 --mem=20gb
+
+echo "Starting flye bbd in $(pwd) at $(date)"
+
+flye --nano-hq bbd_0.1.fastq.gz --threads 12 --out-dir bbd --meta
+
+echo "Finished flye bbd in $(pwd) at $(date)"
+```
+
+## Job Submission
+
+The assembly job was submitted to the SLURM scheduler with 12 CPUs, 20 GB of memory and a maximum runtime of 12 hours.
+
+```{bash}
+sbatch run_flye_bbd.sh
+```

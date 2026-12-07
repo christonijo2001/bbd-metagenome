@@ -1,6 +1,6 @@
 ---
 title: "BBD Metagenome: Binning"
-author: "Your Name"
+author: "Christo Potteparambil Nijo"
 date: "`r Sys.Date()`"
 output:
   github_document:
@@ -23,3 +23,27 @@ bash chunk. R chunks run from the top of the repository.
 -->
 
 Binning of the assembled contigs into genomes with MetaBAT 2. Commands for this step were run in `metabat/`.
+
+
+## Metagenomic Binning
+
+Metagenomic binning involves grouping assembled contigs into bins that represent potential microbial genomes. MetaBAT 2 uses sequence composition and coverage information to group contigs that are likely to originate from the same organism.
+
+For this workshop, the pre-computed binning results provided in the teaching dataset were used.
+
+## Examination of Binning Results
+
+The available bins were inspected from the project root directory using the following command:
+
+```{bash}
+ls metabat/bins_bbd/
+```
+
+## Results and Interpretation
+
+The binning results contained 74 numbered MetaBAT bins and an additional contig named contig_328.
+
+These bins represent potential microbial genomes recovered from the black band disease metagenome. However, the presence of a bin does not necessarily indicate that a complete microbial genome has been recovered.
+
+Further quality assessment using CheckM was required to determine the estimated completeness and contamination of each bin before selecting suitable bins for taxonomic and functional analysis.
+
